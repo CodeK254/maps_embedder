@@ -21,7 +21,6 @@ class GenericBodErMap extends StatefulWidget {
   final double? zoom;
   final double? tilt;
   final double? bearing;
-  final Color? polylineColor;
   final Widget? markerIcon;
   final String? mapThemeURL;
   final GenericMapType? mapType;
@@ -43,7 +42,6 @@ class GenericBodErMap extends StatefulWidget {
     this.tilt,
     this.bearing,
     this.mapType,
-    this.polylineColor,
     this.markerIcon,
     this.mapThemeURL,
     this.initialCameraPosition,
@@ -105,7 +103,7 @@ class _GoogleMapWidgetState extends State<GenericBodErMap> {
               widget.polylines
                   .where((polyline) => polyline.points.isNotEmpty)
                   .isNotEmpty)
-          ? widget.polylines.map((polyline) {
+          ? widget.polylines.where((element) => element.points.isNotEmpty).map((polyline) {
               return gmflutter.Polyline(
                 polylineId: gmflutter.PolylineId(
                     "${polyline.points.first.latitude}-${polyline.points.first.longitude}"),
@@ -113,7 +111,7 @@ class _GoogleMapWidgetState extends State<GenericBodErMap> {
                     .map((point) =>
                         gmflutter.LatLng(point.latitude, point.longitude))
                     .toList(),
-                color: widget.polylineColor ?? Colors.blueAccent,
+                color: polyline.color ?? Colors.blueAccent,
                 width: 14,
                 jointType: gmflutter.JointType.round,
                 endCap: gmflutter.Cap.roundCap,
@@ -216,8 +214,8 @@ class _OpenStreetMapWidgetState extends State<GenericBodErMap> {
         // 2. Polylines (Stacked background + foreground for smooth look)
         if (widget.polylines.isNotEmpty &&
             widget.polylines
-                .where((polyline) => polyline.points.isNotEmpty)
-                .isNotEmpty)
+              .where((polyline) => polyline.points.isNotEmpty)
+              .isNotEmpty)
           PolylineLayer(
             polylines: widget.polylines.map((polyline) {
               if (polyline.points.isEmpty) {
@@ -229,8 +227,8 @@ class _OpenStreetMapWidgetState extends State<GenericBodErMap> {
               }
               return Polyline(
                 points:
-                    polyline.points.map((point) => point.toLatLng()).toList(),
-                color: widget.polylineColor ?? Colors.blueAccent,
+                  polyline.points.map((point) => point.toLatLng()).toList(),
+                color: polyline.color ?? Colors.blueAccent,
                 strokeWidth: 14.0,
                 strokeCap: StrokeCap.round,
                 strokeJoin: StrokeJoin.round,

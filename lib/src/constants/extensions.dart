@@ -1,6 +1,7 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:maps_embedder/maps_embedder.dart';
 import 'package:latlong2/latlong.dart' as latlong;
+import "dart:developer";
 
 extension LatLngExtension on LatLng {
   double get latitude => this.latitude;
@@ -29,6 +30,10 @@ extension MapPointToLatLng on MapPoint {
     return latlong.LatLng(latitude, longitude);
   }
 
+  LatLng toGoogleLatLng() {
+    return LatLng(latitude, longitude);
+  }
+
   latlong.LatLng get target => latlong.LatLng(latitude, longitude);
 }
 
@@ -40,6 +45,7 @@ extension GoogleLatLngExtension on latlong.LatLng{
 
 extension StringExtension on String {
   SelectedMapType get selectedMapType {
+    log("StringExtension: $this");
     switch (toLowerCase()) {
       case 'google_maps':
         return SelectedMapType.google;
@@ -48,6 +54,16 @@ extension StringExtension on String {
       default:
         return SelectedMapType.google;
     }
+  }
+
+  NearbyPlaceType? fromApiType(String type) {
+    for (final place in NearbyPlaceType.values) {
+      if (place.value == type) {
+        return place;
+      }
+    }
+
+    return null;
   }
 }
 
@@ -85,4 +101,47 @@ extension GenericMapPositionExtension on GenericMapPosition {
   }
 
   latlong.LatLng get latLng => latlong.LatLng(latitude, longitude);
+}
+
+extension NearbyPlaceTypeExtension on NearbyPlaceType {
+  NearbyPlaceCategory get placeCategory {
+    switch (this) {
+      case NearbyPlaceType.airport:
+        return NearbyPlaceCategory.transit;
+      case NearbyPlaceType.internationalAirport:
+        return NearbyPlaceCategory.transit;
+      case NearbyPlaceType.busStation:
+        return NearbyPlaceCategory.transit;
+      case NearbyPlaceType.trainStation:
+        return NearbyPlaceCategory.transit;
+      case NearbyPlaceType.transitStation:
+        return NearbyPlaceCategory.transit;
+      case NearbyPlaceType.restaurant:
+        return NearbyPlaceCategory.foodAndDrinks;
+      case NearbyPlaceType.cafe:
+        return NearbyPlaceCategory.foodAndDrinks;
+      case NearbyPlaceType.coffeeShop:
+        return NearbyPlaceCategory.foodAndDrinks;
+      case NearbyPlaceType.fastFoodRestaurant:
+        return NearbyPlaceCategory.foodAndDrinks;
+      case NearbyPlaceType.bar:
+        return NearbyPlaceCategory.foodAndDrinks;
+      case NearbyPlaceType.shoppingMall:
+        return NearbyPlaceCategory.shopping;
+      case NearbyPlaceType.supermarket:
+        return NearbyPlaceCategory.shopping;
+      case NearbyPlaceType.groceryStore:
+        return NearbyPlaceCategory.shopping;
+      case NearbyPlaceType.market:
+        return NearbyPlaceCategory.shopping;
+      case NearbyPlaceType.hospital:
+        return NearbyPlaceCategory.health;
+      case NearbyPlaceType.medicalCenter:
+        return NearbyPlaceCategory.health;
+      case NearbyPlaceType.medicalClinic:
+        return NearbyPlaceCategory.health;
+      case NearbyPlaceType.pharmacy:
+        return NearbyPlaceCategory.health;
+    }
+  }
 }

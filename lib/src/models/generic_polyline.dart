@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
-import 'package:maps_embedder/src/models/map_point.dart';
+import 'package:maps_embedder/src/models/map_point/map_point.dart';
 
 class GenericPolyline extends Equatable {
   final List<MapPoint> points;

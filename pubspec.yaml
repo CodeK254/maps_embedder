@@ -19,6 +19,12 @@ dependencies:
   path_provider: ^2.1.5
   dio_cache_interceptor: ^3.0.7
   dio_cache_interceptor_file_store: ^1.2.3
+  http: ^1.6.0
+  json_annotation: ^4.9.0
+  build_runner: ^2.4.13
+  json_serializable: ^6.9.0
+  google_api_headers: ^2.0.0
+  # mapbox_maps_flutter: ^2.31.3
   # path: ^1.8.0
 
 dev_dependencies:
